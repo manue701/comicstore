@@ -70,3 +70,28 @@ Proyecto integrador de DSI406 Tecnología Backend. Sistema de gestión de una ti
 ## Autor
 
 Manuel Alejandro García Pinto
+
+## Datos de prueba
+
+Comando para reconstruir la base de datos y cargar los datos:
+
+`php artisan migrate:fresh --seed`
+
+### Usuarios de prueba
+
+| Usuario | Rol | Contraseña |
+|---|---|---|
+| admin@comicstore.test | administrador | password |
+| vendedor@comicstore.test | vendedor | password |
+| atencion@comicstore.test | atencion_cliente | password |
+
+### Datos generados
+
+| Tabla | Registros |
+|---|---:|
+| users | 3 |
+| empleados | 6 |
+| clientes | 40 |
+| productos | 30 |
+| ventas | 60 |
+| detalle_ventas | 60 a 180 |
