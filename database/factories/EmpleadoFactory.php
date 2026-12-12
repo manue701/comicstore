@@ -18,7 +18,24 @@ class EmpleadoFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'user_id' => null,
+            'dni' => fake()->unique()->numerify('########'),
+            'nombres' => fake()->firstName(),
+            'apellidos' => fake()->lastName() . ' ' . fake()->lastName(),
+            'cargo' => fake()->randomElement([
+                'Administrador',
+                'Vendedor',
+                'Atención al cliente',
+            ]),
+            'telefono' => fake()->numerify('9########'),
+            'activo' => true,
         ];
+    }
+
+    public function inactivo(): static
+    {
+        return $this->state(fn() => [
+            'activo' => false,
+        ]);
     }
 }
