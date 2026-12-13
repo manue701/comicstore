@@ -37,5 +37,12 @@ class Empleado extends Model
     {
         return $this->hasMany(Venta::class);
     }
-}
 
+    public const CARGOS = [
+        'Administrador',
+        'Vendedor',
+        'Atención al cliente',
+    ];
+
+    public const ROLES_DE_CUENTA = ['vendedor', 'atencion_cliente'];
+}

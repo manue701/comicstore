@@ -22,11 +22,7 @@ class EmpleadoFactory extends Factory
             'dni' => fake()->unique()->numerify('########'),
             'nombres' => fake()->firstName(),
             'apellidos' => fake()->lastName() . ' ' . fake()->lastName(),
-            'cargo' => fake()->randomElement([
-                'Administrador',
-                'Vendedor',
-                'Atención al cliente',
-            ]),
+            'cargo' => fake()->randomElement(Empleado::CARGOS),
             'telefono' => fake()->numerify('9########'),
             'activo' => true,
         ];
