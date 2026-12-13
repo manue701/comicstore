@@ -16,7 +16,7 @@
             </ul>
             <ul>
                 <li><a href="{{ route('inicio') }}">Inicio</a></li>
-                <li><a href="#">Clientes</a></li>
+                <li><a href="{{ route('clientes.index') }}">Clientes</a></li>
                 <li><a href="#">Empleados</a></li>
                 <li><a href="#">Productos</a></li>
                 <li><a href="#">Ventas</a></li>
