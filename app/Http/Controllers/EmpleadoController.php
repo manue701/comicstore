@@ -115,7 +115,24 @@ class EmpleadoController extends Controller
             ->with('ok', 'Datos del empleado actualizados.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
+
+    public function cambiarEstado(Empleado $empleado)
+    {
+        $empleado->update(['activo' => ! $empleado->activo]);
+
+        if ($empleado->activo) {
+            return back()->with('ok', 'Empleado activado.');
+        }
+
+        $pendientes = $empleado->ventas()
+            ->where('estado', 'pendiente')
+            ->count();
+
+        $aviso = 'Empleado desactivado: no podrá registrar nuevas ventas (RN04).';
+        if ($pendientes > 0) {
+            $aviso .= " Tiene $pendientes ventas pendientes por revisar.";
+        }
+
+        return back()->with('ok', $aviso);
+    }
 }
