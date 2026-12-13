@@ -6,6 +6,7 @@ use App\Models\Empleado;
 use App\Http\Requests\StoreEmpleadoRequest;
 use App\Http\Requests\UpdateEmpleadoRequest;
 use Illuminate\Http\Request;
+use App\Models\User;
 
 class EmpleadoController extends Controller
 {
@@ -44,7 +45,10 @@ class EmpleadoController extends Controller
      */
     public function create()
     {
-        //
+        return view('empleados.create', [
+            'empleado' => new Empleado(),
+            'cuentas'  => $this->cuentasDisponibles(),
+        ]);
     }
 
     /**
@@ -52,12 +56,29 @@ class EmpleadoController extends Controller
      */
     public function store(StoreEmpleadoRequest $request)
     {
-        //
+        Empleado::create($request->validated());
+
+        return redirect()->route('empleados.index')
+            ->with('ok', 'Empleado registrado correctamente.');
     }
 
     /**
      * Display the specified resource.
      */
+
+    // Cuentas sin ficha, más la del propio empleado cuando se edita
+    private function cuentasDisponibles(?Empleado $empleado = null)
+    {
+        return User::whereIn('rol', Empleado::ROLES_DE_CUENTA)
+            ->where(function ($q) use ($empleado) {
+                $q->whereDoesntHave('empleado');
+                if ($empleado?->user_id) {
+                    $q->orWhere('id', $empleado->user_id);
+                }
+            })
+            ->orderBy('name')
+            ->get();
+    }
     public function show(Empleado $empleado)
     {
         //
