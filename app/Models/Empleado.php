@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Builder;
 
 class Empleado extends Model
 {
@@ -45,4 +46,16 @@ class Empleado extends Model
     ];
 
     public const ROLES_DE_CUENTA = ['vendedor', 'atencion_cliente'];
+
+    public function scopeActivos(Builder $consulta): void
+    {
+        $consulta->where('activo', true);
+    }
+
+    public function scopeDeCargo(Builder $consulta, ?string $cargo): void
+    {
+        if ($cargo) {
+            $consulta->where('cargo', $cargo);
+        }
+    }
 }
