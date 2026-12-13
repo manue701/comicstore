@@ -1,6 +1,6 @@
 # Pruebas del módulo Clientes (Guía 03)
 
-Fecha: 13/12/2026 · Responsable: [TU NOMBRE]
+Fecha: 13/12/2026 · Responsable: Manuel Alejandro Garcia Pinto
 
 | Caso | Acción | Resultado esperado | RF / RN | Obtenido |
 |------|--------|--------------------|---------|----------|
