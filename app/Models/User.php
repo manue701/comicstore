@@ -31,6 +31,22 @@ class User extends Authenticatable
         ];
     }
 
+    public const ROLES = [
+        'administrador'    => 'Administrador',
+        'vendedor'         => 'Vendedor',
+        'atencion_cliente' => 'Atención al cliente',
+    ];
+
+    public function tieneRol(string ...$roles): bool
+    {
+        return in_array($this->rol, $roles, true);
+    }
+
+    public function nombreRol(): string
+    {
+        return self::ROLES[$this->rol] ?? 'Sin rol';
+    }
+
     public function empleado(): HasOne
     {
         return $this->hasOne(Empleado::class);
