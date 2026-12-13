@@ -81,7 +81,16 @@ class EmpleadoController extends Controller
     }
     public function show(Empleado $empleado)
     {
-        //
+        $ventas = $empleado->ventas()
+            ->with('cliente')
+            ->latest('fecha_hora')
+            ->take(10)
+            ->get();
+
+        return view('empleados.show', [
+            'empleado' => $empleado->load('user'),
+            'ventas'   => $ventas,
+        ]);
     }
 
     /**
@@ -89,7 +98,10 @@ class EmpleadoController extends Controller
      */
     public function edit(Empleado $empleado)
     {
-        //
+        return view('empleados.edit', [
+            'empleado' => $empleado,
+            'cuentas'  => $this->cuentasDisponibles($empleado),
+        ]);
     }
 
     /**
@@ -97,7 +109,10 @@ class EmpleadoController extends Controller
      */
     public function update(UpdateEmpleadoRequest $request, Empleado $empleado)
     {
-        //
+        $empleado->update($request->validated());
+
+        return redirect()->route('empleados.show', $empleado)
+            ->with('ok', 'Datos del empleado actualizados.');
     }
 
     /**

@@ -2,28 +2,23 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Contracts\Validation\ValidationRule;
-use Illuminate\Foundation\Http\FormRequest;
+use App\Models\Empleado;
+use Illuminate\Validation\Rule;
 
-class UpdateEmpleadoRequest extends FormRequest
+class UpdateEmpleadoRequest extends StoreEmpleadoRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
-    public function authorize(): bool
-    {
-        return false;
-    }
-
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, ValidationRule|array<mixed>|string>
-     */
     public function rules(): array
     {
-        return [
-            //
-        ];
+        $reglas = parent::rules();
+        $empleado = $this->route('empleado');
+
+        $reglas['dni'] = ['required', 'digits:8',
+            Rule::unique('empleados', 'dni')->ignore($empleado)];
+        $reglas['user_id'] = ['nullable',
+            Rule::unique('empleados', 'user_id')->ignore($empleado),
+            Rule::exists('users', 'id')
+                ->whereIn('rol', Empleado::ROLES_DE_CUENTA)];
+
+        return $reglas;
     }
 }
