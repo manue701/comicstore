@@ -42,9 +42,9 @@ class ClienteController extends Controller
      */
     public function store(StoreClienteRequest $request)
     {
-        Cliente::create($request->validated());
+        $cliente = Cliente::create($request->validated());
 
-        return redirect()->route('clientes.index')
+        return redirect()->route('clientes.show', $cliente)
             ->with('ok', 'Cliente registrado correctamente.');
     }
 
@@ -53,7 +53,13 @@ class ClienteController extends Controller
      */
     public function show(Cliente $cliente)
     {
-        //
+        $ventas = $cliente->ventas()
+            ->with('empleado')
+            ->latest('fecha_hora')
+            ->take(5)
+            ->get();
+
+        return view('clientes.show', compact('cliente', 'ventas'));
     }
 
     /**
@@ -61,7 +67,7 @@ class ClienteController extends Controller
      */
     public function edit(Cliente $cliente)
     {
-        //
+        return view('clientes.edit', compact('cliente'));
     }
 
     /**
@@ -69,7 +75,10 @@ class ClienteController extends Controller
      */
     public function update(UpdateClienteRequest $request, Cliente $cliente)
     {
-        //
+        $cliente->update($request->validated());
+
+        return redirect()->route('clientes.show', $cliente)
+            ->with('ok', 'Datos del cliente actualizados.');
     }
 
     /**
