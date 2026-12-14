@@ -15,14 +15,30 @@ Route::middleware('guest')->group(function () {
 
 // Solo para quien SÍ inició sesión
 Route::middleware('auth')->group(function () {
-    Route::get('/', fn () => view('inicio'))->name('inicio');
+    Route::get('/', fn() => view('inicio'))->name('inicio');
     Route::post('/logout', [SesionController::class, 'destroy'])->name('logout');
 
-    Route::resource('clientes', ClienteController::class);
+    // Solo administrador
+    Route::middleware('rol:administrador')->group(function () {
+        Route::resource('clientes', ClienteController::class)
+            ->only(['destroy']);
 
-    Route::resource('empleados', EmpleadoController::class)
-        ->except(['destroy']);
-    Route::patch('empleados/{empleado}/estado',
-        [EmpleadoController::class, 'cambiarEstado'])
-        ->name('empleados.estado');
+        Route::resource('empleados', EmpleadoController::class)
+            ->except(['destroy']);
+        Route::patch(
+            'empleados/{empleado}/estado',
+            [EmpleadoController::class, 'cambiarEstado']
+        )
+            ->name('empleados.estado');
+    });
+
+    // Administrador y atención al cliente
+    Route::middleware('rol:administrador,atencion_cliente')->group(function () {
+        Route::resource('clientes', ClienteController::class)
+            ->only(['create', 'store', 'edit', 'update']);
+    });
+
+    // Cualquier usuario con sesión (va al final)
+    Route::resource('clientes', ClienteController::class)
+        ->only(['index', 'show']);
 });

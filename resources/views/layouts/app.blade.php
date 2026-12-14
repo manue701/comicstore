@@ -54,7 +54,9 @@
             <ul>
                 <li><a href="{{ route('inicio') }}">Inicio</a></li>
                 <li><a href="{{ route('clientes.index') }}">Clientes</a></li>
+                @if (auth()->user()->tieneRol('administrador'))
                 <li><a href="{{ route('empleados.index') }}">Empleados</a></li>
+                @endif
                 <li><a href="#">Ventas</a></li>
             </ul>
             <ul>
