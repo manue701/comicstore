@@ -4,6 +4,7 @@ use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\EmpleadoController;
 use App\Http\Controllers\SesionController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\UsuarioController;
 
 // Solo para quien NO ha iniciado sesión
 Route::middleware('guest')->group(function () {
@@ -22,6 +23,10 @@ Route::middleware('auth')->group(function () {
     Route::middleware('rol:administrador')->group(function () {
         Route::resource('clientes', ClienteController::class)
             ->only(['destroy']);
+
+        Route::resource('usuarios', UsuarioController::class)
+            ->parameters(['usuarios' => 'usuario'])
+            ->except(['show']);
 
         Route::resource('empleados', EmpleadoController::class)
             ->except(['destroy']);
