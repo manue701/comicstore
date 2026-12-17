@@ -5,6 +5,7 @@ use App\Http\Controllers\EmpleadoController;
 use App\Http\Controllers\SesionController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UsuarioController;
+use App\Http\Controllers\VentaController;
 
 // Solo para quien NO ha iniciado sesión
 Route::middleware('guest')->group(function () {
@@ -30,17 +31,28 @@ Route::middleware('auth')->group(function () {
 
         Route::resource('empleados', EmpleadoController::class)
             ->except(['destroy']);
+
         Route::patch(
             'empleados/{empleado}/estado',
             [EmpleadoController::class, 'cambiarEstado']
-        )
-            ->name('empleados.estado');
+        )->name('empleados.estado');
     });
 
     // Administrador y atención al cliente
     Route::middleware('rol:administrador,atencion_cliente')->group(function () {
         Route::resource('clientes', ClienteController::class)
             ->only(['create', 'store', 'edit', 'update']);
+    });
+
+    // Administrador y vendedor
+    Route::middleware('rol:administrador,vendedor')->group(function () {
+        Route::resource('ventas', VentaController::class)
+            ->except(['destroy']);
+
+        Route::patch(
+            'ventas/{venta}/estado',
+            [VentaController::class, 'cambiarEstado']
+        )->name('ventas.estado');
     });
 
     // Cualquier usuario con sesión (va al final)

@@ -76,7 +76,9 @@
                 <li><a href="{{ route('usuarios.index') }}">Usuarios</a></li>
                 @endif
 
-                <li><a href="#">Ventas</a></li>
+                @if (auth()->user()->tieneRol('administrador', 'vendedor'))
+                <li><a href="{{ route('ventas.index') }}">Ventas</a></li>
+                @endif
             </ul>
             <ul>
                 <li><small>{{ auth()->user()->name }}
